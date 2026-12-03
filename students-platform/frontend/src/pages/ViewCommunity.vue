@@ -2482,6 +2482,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue';
+import { ElMessage } from 'element-plus';
 import { useRoute, useRouter } from 'vue-router';
 import { useSessionStore } from '../store/session';
 import CategoryFilter from '../components/CategoryFilter.vue';
@@ -2957,7 +2958,7 @@ const handleJoinCommunity = async () => {
       }, 3000);
     }
   } catch (err: any) {
-    alert(err.message || 'Failed to join community');
+    ElMessage.error(err.message || 'Failed to join community');
   }
 };
 
@@ -2971,23 +2972,19 @@ const handleCancelRequest = async () => {
     }
     hoveredRequestButton.value = false;
   } catch (err: any) {
-    alert(err.message || 'Failed to cancel join request');
+    ElMessage.error(err.message || 'Failed to cancel join request');
   }
 };
 
 const handleLeaveGroup = () => {
-  console.log('[ViewCommunity] handleLeaveGroup called');
   showLeaveConfirmation.value = true;
 };
 
 const confirmLeaveGroup = async () => {
-  console.log('[ViewCommunity] confirmLeaveGroup called');
   showLeaveConfirmation.value = false;
 
   try {
-    console.log('[ViewCommunity] Calling toggleJoin to leave...');
     await toggleJoin();
-    console.log('[ViewCommunity] Successfully left community');
     showLeaveSuccess.value = true;
 
     setTimeout(() => {
@@ -2995,14 +2992,13 @@ const confirmLeaveGroup = async () => {
       router.push('/community/join');
     }, 2000);
   } catch (err: any) {
-    console.error('[ViewCommunity] Error leaving community:', err);
-    alert(err.message || 'Failed to leave community');
+    ElMessage.error(err.message || 'Failed to leave community');
   }
 };
 
 const handleInvitePeople = async () => {
   if (!canInvite.value) {
-    alert('You do not have permission to invite members to this community');
+    ElMessage.warning('You do not have permission to invite members to this community');
     return;
   }
 
@@ -3050,14 +3046,13 @@ const handleSendInvites = async (data: { userIds: string[]; emails: string[]; us
       showInviteSuccess.value = false;
     }, 3000);
   } catch (err: any) {
-    alert(err.message || 'Failed to send invitations');
+    ElMessage.error(err.message || 'Failed to send invitations');
   }
 };
 
 const toggleRequiresApproval = async () => {
   if (!community.value) return;
 
-  console.log('[Settings] Toggling requiresApproval from', community.value.requiresApproval, 'to', !community.value.requiresApproval);
 
   try {
     settingsSaving.value = true;
@@ -3067,9 +3062,7 @@ const toggleRequiresApproval = async () => {
     const newValue = !community.value.requiresApproval;
     formData.append('requiresApproval', newValue.toString());
 
-    console.log('[Settings] Calling updateCommunityData with requiresApproval =', newValue);
     const result = await updateCommunityData(formData);
-    console.log('[Settings] Update successful, new community:', result.community);
 
     settingsSuccess.value = true;
     setTimeout(() => {
@@ -3077,7 +3070,7 @@ const toggleRequiresApproval = async () => {
     }, 3000);
   } catch (err: any) {
     console.error('[Settings] Failed to update:', err);
-    alert(err.message || 'Failed to update settings');
+    ElMessage.error(err.message || 'Failed to update settings');
   } finally {
     settingsSaving.value = false;
   }
@@ -3100,7 +3093,7 @@ const toggleAllowMemberPosts = async () => {
       settingsSuccess.value = false;
     }, 3000);
   } catch (err: any) {
-    alert(err.message || 'Failed to update settings');
+    ElMessage.error(err.message || 'Failed to update settings');
   } finally {
     settingsSaving.value = false;
   }
@@ -3123,7 +3116,7 @@ const toggleAllowMemberInvites = async () => {
       settingsSuccess.value = false;
     }, 3000);
   } catch (err: any) {
-    alert(err.message || 'Failed to update settings');
+    ElMessage.error(err.message || 'Failed to update settings');
   } finally {
     settingsSaving.value = false;
   }
@@ -3139,14 +3132,12 @@ const handleShare = () => {
       text: shareText,
       url: shareUrl,
     }).catch((error) => {
-      console.log('Error sharing:', error);
     });
   } else {
     navigator.clipboard.writeText(shareUrl).then(() => {
-      alert('Community link copied to clipboard!');
+      ElMessage.success('Community link copied to clipboard!');
     }).catch((error) => {
-      console.log('Error copying to clipboard:', error);
-      alert(`Share this community:\n${shareUrl}`);
+      ElMessage.info(`Share this community: ${shareUrl}`);
     });
   }
 };
@@ -3168,7 +3159,7 @@ const handleDeleteCommunity = async () => {
       router.push('/community');
     }, 3000);
   } catch (err: any) {
-    alert(err.message || 'Failed to delete community');
+    ElMessage.error(err.message || 'Failed to delete community');
     deletingCommunity.value = false;
   }
 };
@@ -3319,7 +3310,7 @@ const confirmBanMember = async () => {
       selectedMemberToBan.value = null;
     }, 3000);
   } catch (err: any) {
-    alert(err.message || 'Failed to ban user');
+    ElMessage.error(err.message || 'Failed to ban user');
   }
 };
 
@@ -3335,7 +3326,6 @@ const fetchJoinRequests = async () => {
     const response = await getJoinRequests(community.value.id);
     joinRequests.value = response.requests;
 
-    console.log('Fetched join requests:', response.requests);
   } catch (err: any) {
     joinRequestsError.value = err.message || 'Failed to load join requests';
     console.error('Failed to fetch join requests:', err);
@@ -3352,7 +3342,6 @@ const fetchPendingInvitations = async () => {
   try {
     const response = await getInvitations(community.value.id);
     pendingInvitations.value = response.invitations || [];
-    console.log('Fetched pending invitations:', response.invitations);
   } catch (err: any) {
     console.error('Failed to fetch pending invitations:', err);
   }
@@ -3368,12 +3357,6 @@ const confirmApproveRequest = async () => {
 
   const request = selectedRequestToApprove.value;
   showApproveConfirmation.value = false;
-
-  console.log('Approving request:', {
-    requestId: request.id,
-    communityId: community.value!.id,
-    request: request
-  });
 
   try {
     processingRequestId.value = request.id;
@@ -3391,7 +3374,7 @@ const confirmApproveRequest = async () => {
     }, 3000);
   } catch (err: any) {
     console.error('Approve request error:', err);
-    alert(err.message || 'Failed to approve join request');
+    ElMessage.error(err.message || 'Failed to approve join request');
   } finally {
     processingRequestId.value = null;
   }
@@ -3415,7 +3398,7 @@ const confirmRejectRequest = async () => {
     joinRequests.value = joinRequests.value.filter(r => r.id !== request.id);
     selectedRequestToReject.value = null;
   } catch (err: any) {
-    alert(err.message || 'Failed to reject join request');
+    ElMessage.error(err.message || 'Failed to reject join request');
   } finally {
     processingRequestId.value = null;
   }
@@ -3430,7 +3413,7 @@ const handleCancelInvitation = async (invitationId: string) => {
     // Remove from local state
     pendingInvitations.value = pendingInvitations.value.filter(inv => inv.id !== invitationId);
   } catch (err: any) {
-    alert(err.message || 'Failed to cancel invitation');
+    ElMessage.error(err.message || 'Failed to cancel invitation');
   }
 };
 
@@ -3452,17 +3435,14 @@ const formatRequestDate = (date: Date) => {
 
 const fetchBannedUsers = async () => {
   if (!community.value || !isAdmin.value) {
-    console.log('Not fetching banned users:', { hasCommunity: !!community.value, isAdmin: isAdmin.value });
     return;
   }
 
-  console.log('Fetching banned users for community:', community.value.id);
 
   try {
     bannedUsersLoading.value = true;
     const response = await getBannedUsers(community.value.id);
     bannedUsers.value = response.bannedUsers;
-    console.log('Fetched banned users:', response.bannedUsers);
   } catch (err: any) {
     console.error('Failed to fetch banned users:', err);
   } finally {
@@ -3491,7 +3471,7 @@ const confirmUnbanUser = async () => {
     bannedUsers.value = bannedUsers.value.filter(u => u.id !== userId);
     selectedUserToUnban.value = null;
   } catch (err: any) {
-    alert(err.message || 'Failed to unban user');
+    ElMessage.error(err.message || 'Failed to unban user');
   } finally {
     unbanningUserId.value = null;
   }
@@ -3505,7 +3485,6 @@ const fetchPendingOwnershipTransfer = async () => {
   try {
     const response = await getPendingOwnershipTransfer(community.value.id);
     pendingOwnershipTransfer.value = response.transfer || null;
-    console.log('Pending ownership transfer:', pendingOwnershipTransfer.value);
   } catch (err: any) {
     console.error('Failed to fetch pending ownership transfer:', err);
     pendingOwnershipTransfer.value = null;
@@ -3622,7 +3601,6 @@ onMounted(async () => {
     await fetchCommunity();
 
     if (community.value?.isBanned) {
-      console.log('User is banned from this community, redirecting to home');
       router.push('/');
       return;
     }

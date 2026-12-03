@@ -9,6 +9,7 @@
     </main>
     <Footer />
     <OnboardingModal :show="showOnboarding" @done="showOnboarding = false" />
+    <AIAdvisor v-if="sessionStore.isAuthenticated" />
   </div>
 </template>
 
@@ -17,6 +18,7 @@ import { onMounted, onUnmounted, watch, ref, computed } from 'vue';
 import Navbar from './components/Navbar.vue';
 import Footer from './components/Footer.vue';
 import OnboardingModal from './components/OnboardingModal.vue';
+import AIAdvisor from './components/AIAdvisor.vue';
 import { socketService } from './services/socket';
 import { useSessionStore } from './store/session';
 import { useNotificationStore } from './stores/notification';

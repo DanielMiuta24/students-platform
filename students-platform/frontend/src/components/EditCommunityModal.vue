@@ -195,6 +195,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
+import { ElMessage } from 'element-plus';
 import Modal from './Modal.vue';
 import { updateCommunity } from '../api/community';
 import type { SafeCommunity } from '../types/community';
@@ -365,7 +366,7 @@ const handleSubmit = async () => {
       handleClose();
     }, 2000);
   } catch (err: any) {
-    alert(err.message || 'Failed to update community');
+    ElMessage.error(err.message || 'Failed to update community');
   } finally {
     isSubmitting.value = false;
   }

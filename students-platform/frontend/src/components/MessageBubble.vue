@@ -206,11 +206,9 @@ const handleRightClick = (event: MouseEvent) => {
 
 const toggleMessageMenu = () => {
   showMenu.value = !showMenu.value;
-  console.log('[MessageBubble] Menu toggled:', showMenu.value);
 };
 
 const startEdit = () => {
-  console.log('[MessageBubble] Starting edit for message:', props.message.id);
   showMenu.value = false;
   isEditing.value = true;
   editContent.value = props.message.content;
@@ -230,13 +228,11 @@ const autoResize = () => {
 };
 
 const cancelEdit = () => {
-  console.log('[MessageBubble] Cancelling edit');
   isEditing.value = false;
   editContent.value = '';
 };
 
 const saveEdit = () => {
-  console.log('[MessageBubble] Saving edit:', editContent.value);
   const trimmedContent = editContent.value.trim();
   if (trimmedContent && trimmedContent !== props.message.content) {
     emit('edit-save', props.message.id, trimmedContent);
@@ -246,7 +242,6 @@ const saveEdit = () => {
 };
 
 const handleDelete = () => {
-  console.log('[MessageBubble] Delete clicked');
   showMenu.value = false;
   emit('delete-message-menu', props.message);
 };

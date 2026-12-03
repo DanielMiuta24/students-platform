@@ -67,13 +67,11 @@ const handlePostError = (error: any) => {
 };
 
 const handleCategoryChange = async (categoryId: string | null) => {
-  console.log('Category changed:', categoryId);
   // Filter feed by category
   await postFeedStore.filterByCategory(categoryId);
 };
 
 const handleStatusChange = (status: UserStatus) => {
-  console.log('Status changed:', status);
   // Filter feed by user status (client-side filtering)
   postFeedStore.setStatus(status);
 };

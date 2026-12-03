@@ -30,7 +30,7 @@
   });
   
   const savePost = () => {
-    alert("Post updated!");
+    ElMessage.success('Post updated!');
   };
   </script>
   

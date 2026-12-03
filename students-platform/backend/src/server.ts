@@ -22,7 +22,9 @@ import { skillRoutes } from './modules/skills';
 import { housingRoutes } from './modules/housing';
 import trackerRoutes from './modules/tracker/tracker.routes';
 import videoRoutes from './modules/video/video.routes';
+import { scheduleYouTubeSync } from './modules/video/youtube.sync';
 import { visaRoutes } from './modules/visa';
+import { aiRoutes } from './modules/ai';
 import cookieParser from 'cookie-parser';
 
 const app = express();
@@ -57,6 +59,7 @@ app.use('/api/housing', housingRoutes);
 app.use('/api/visa', visaRoutes);
 app.use('/api/tracker', trackerRoutes);
 app.use('/api/videos', videoRoutes);
+app.use('/api/ai', aiRoutes);
 
 app.get("/api", (_req, res) => {
   res.json({ ok: true, service: "api", ts: new Date().toISOString() });
@@ -74,6 +77,8 @@ async function start() {
     console.log(`Public API URL: ${env.API_URL}`);
     console.log(`WebSocket server ready`);
   });
+
+  scheduleYouTubeSync();
 }
 
 start().catch((err) => {
