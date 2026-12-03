@@ -166,6 +166,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
+import { ElMessage } from 'element-plus';
 import { useRoute, useRouter } from 'vue-router';
 import { useSessionStore } from '../store/session';
 import { messageService, type Message, type Conversation } from '../services/message.service';
@@ -362,7 +363,7 @@ const handleEditMessage = async (messageId: string, newContent: string) => {
     if (error instanceof Error || (typeof error === 'object' && error !== null && 'response' in error)) {
       const axiosError = error as any;
       const errorMessage = axiosError.response?.data?.error || 'Failed to edit message';
-      alert(errorMessage);
+      ElMessage.error(errorMessage);
     }
   }
 };

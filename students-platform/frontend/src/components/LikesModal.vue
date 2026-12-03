@@ -78,9 +78,7 @@ const fetchLikes = async () => {
   loading.value = true;
   error.value = null;
   try {
-    console.log('[LikesModal] Fetching likes for:', props.likeableType, props.likeableId);
     const response = await getLikes(props.likeableId, props.likeableType);
-    console.log('[LikesModal] Received likes:', response);
     likes.value = response.likes;
   } catch (err: any) {
     console.error('[LikesModal] Error fetching likes:', err);

@@ -194,6 +194,7 @@
 
 <script setup lang="ts">
 import { computed, ref, onMounted, watch } from "vue";
+import { ElMessage } from "element-plus";
 import { useRouter } from "vue-router";
 import CategoryFilter from "../components/CategoryFilter.vue";
 import CommunityCard from "../components/CommunityCard.vue";
@@ -270,7 +271,7 @@ const handleToggleJoin = async (community: any) => {
       showJoinRequestSuccess.value = true;
     }
   } catch (err: any) {
-    alert(err.message || 'Failed to join/leave community');
+    ElMessage.error(err.message || 'Failed to join/leave community');
   }
 };
 
@@ -282,7 +283,7 @@ const confirmLeave = async () => {
     showLeaveConfirmation.value = false;
     selectedCommunityToLeave.value = null;
   } catch (err: any) {
-    alert(err.message || 'Failed to leave community');
+    ElMessage.error(err.message || 'Failed to leave community');
   }
 };
 

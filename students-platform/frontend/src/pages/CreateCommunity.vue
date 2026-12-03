@@ -602,6 +602,7 @@
 
 <script setup lang="ts">
 import { computed, ref, onMounted } from 'vue';
+import { ElMessage } from 'element-plus';
 import { useRouter } from 'vue-router';
 import { getActiveCategories } from '../api/category';
 import type { Category } from '../types/category';
@@ -802,7 +803,6 @@ const removeInviteByIndex = (index: number) => {
 };
 
 const handleSendInvites = (data: { userIds: string[]; emails: string[]; users: Array<{ id: string; name: string; username: string }> }) => {
-  console.log('handleSendInvites received:', data);
 
   // Add emails to formData
   data.emails.forEach(email => {
@@ -822,10 +822,6 @@ const handleSendInvites = (data: { userIds: string[]; emails: string[]; users: A
     }
   });
 
-  console.log('formData.invites:', formData.value.invites);
-  console.log('formData.invitedUsers:', formData.value.invitedUsers);
-  console.log('invitedUsersData:', invitedUsersData.value);
-  console.log('allInvitedUsers:', allInvitedUsers.value);
 
   showInviteModal.value = false;
 };
@@ -840,13 +836,13 @@ const handleFileUpload = (event: Event) => {
 
   if (file && file.type.startsWith('image/')) {
     if (file.size > 5 * 1024 * 1024) {
-      alert('File size must be less than 5MB');
+      ElMessage.error('File size must be less than 5MB');
       return;
     }
 
     formData.value.coverImage = file;
   } else {
-    alert('Please select a valid image file');
+    ElMessage.error('Please select a valid image file');
   }
 };
 
@@ -896,7 +892,7 @@ const createCommunity = async () => {
     createdCommunitySlug.value = result.community.slug;
     showSuccessModal.value = true;
   } catch (err: any) {
-    alert(err.message || 'Failed to create community');
+    ElMessage.error(err.message || 'Failed to create community');
   } finally {
     isCreating.value = false;
   }

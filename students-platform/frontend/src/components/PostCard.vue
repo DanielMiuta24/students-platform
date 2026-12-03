@@ -423,6 +423,7 @@
 
 <script setup lang="ts">
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
+import { ElMessage } from 'element-plus';
 import { useRouter } from 'vue-router';
 import type { SafePost } from '../types/post';
 import { updatePost, deletePost, updatePostVisibility, togglePinPost } from '../api/post';
@@ -923,7 +924,7 @@ const shareOnFacebook = () => {
   const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
 
   if (url.includes('localhost') || url.includes('127.0.0.1')) {
-    alert(`Facebook share only works with public URLs.\n\nYour post URL: ${url}\n\nDeploy your app to test Facebook sharing, or the link will work once deployed.`);
+    ElMessage.warning('Facebook share only works with public URLs. Deploy the app to test sharing.');
     showShareMenu.value = false;
     return;
   }
@@ -945,7 +946,7 @@ const shareOnLinkedIn = () => {
   const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 
   if (url.includes('localhost') || url.includes('127.0.0.1')) {
-    alert(`LinkedIn share only works with public URLs.\n\nYour post URL: ${url}\n\nDeploy your app to test LinkedIn sharing, or the link will work once deployed.`);
+    ElMessage.warning('LinkedIn share only works with public URLs. Deploy the app to test sharing.');
     showShareMenu.value = false;
     return;
   }

@@ -154,6 +154,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, onBeforeUnmount, h, computed, watch } from 'vue';
+import { ElMessage } from 'element-plus';
 import { api } from '../services/api';
 import { deletePost } from '../api/post';
 import { useRouter, useRoute } from 'vue-router';
@@ -410,7 +411,7 @@ const confirmDeleteDraft = async () => {
     }
   } catch (error: any) {
     console.error('Failed to delete draft:', error);
-    alert(error.message || 'Failed to delete draft. Please try again.');
+    ElMessage.error(error.message || 'Failed to delete draft. Please try again.');
   }
 };
 
@@ -432,7 +433,7 @@ const approveJoinRequest = async (request: any) => {
       requestsRef.value.fetchRequests();
     }
   } catch (error: any) {
-    alert(error.message || 'Failed to approve request');
+    ElMessage.error(error.message || 'Failed to approve request');
   }
 };
 
@@ -449,7 +450,7 @@ const rejectJoinRequest = async (request: any) => {
       requestsRef.value.fetchRequests();
     }
   } catch (error: any) {
-    alert(error.message || 'Failed to reject request');
+    ElMessage.error(error.message || 'Failed to reject request');
   }
 };
 
@@ -466,7 +467,7 @@ const cancelMyJoinRequest = async (community: any) => {
       requestsRef.value.fetchRequests();
     }
   } catch (error: any) {
-    alert(error.message || 'Failed to cancel request');
+    ElMessage.error(error.message || 'Failed to cancel request');
   }
 };
 
@@ -483,7 +484,7 @@ const acceptOwnershipTransfer = async (transfer: any) => {
       requestsRef.value.fetchRequests();
     }
   } catch (error: any) {
-    alert(error.message || 'Failed to accept ownership transfer');
+    ElMessage.error(error.message || 'Failed to accept ownership transfer');
   }
 };
 
@@ -500,7 +501,7 @@ const rejectOwnershipTransfer = async (transfer: any) => {
       requestsRef.value.fetchRequests();
     }
   } catch (error: any) {
-    alert(error.message || 'Failed to reject ownership transfer');
+    ElMessage.error(error.message || 'Failed to reject ownership transfer');
   }
 };
 
@@ -517,7 +518,7 @@ const acceptInvitation = async (invitation: any) => {
       requestsRef.value.fetchRequests();
     }
   } catch (error: any) {
-    alert(error.message || 'Failed to accept invitation');
+    ElMessage.error(error.message || 'Failed to accept invitation');
   }
 };
 
@@ -534,7 +535,7 @@ const declineInvitation = async (invitation: any) => {
       requestsRef.value.fetchRequests();
     }
   } catch (error: any) {
-    alert(error.message || 'Failed to decline invitation');
+    ElMessage.error(error.message || 'Failed to decline invitation');
   }
 };
 
@@ -551,7 +552,7 @@ const cancelSentInvitation = async (invitation: any) => {
       requestsRef.value.fetchRequests();
     }
   } catch (error: any) {
-    alert(error.message || 'Failed to cancel invitation');
+    ElMessage.error(error.message || 'Failed to cancel invitation');
   }
 };
 
@@ -568,7 +569,7 @@ const cancelSentOwnershipTransfer = async (transfer: any) => {
       requestsRef.value.fetchRequests();
     }
   } catch (error: any) {
-    alert(error.message || 'Failed to cancel ownership transfer');
+    ElMessage.error(error.message || 'Failed to cancel ownership transfer');
   }
 };
 </script>

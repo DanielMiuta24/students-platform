@@ -65,6 +65,15 @@
         <router-link to="/videos">Videos</router-link>
       </el-menu-item>
 
+      <el-menu-item index="7" v-if="session?.isAuthenticated" class="advisor-nav-item">
+        <router-link to="/advisor">
+          <span class="advisor-nav-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            AI Advisor
+          </span>
+        </router-link>
+      </el-menu-item>
+
       <!-- Global Search (authenticated users only) -->
       <div v-if="session.isAuthenticated" class="global-search-wrapper" ref="searchWrapperRef">
         <div class="global-search-input-row">
@@ -501,6 +510,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue';
+import { ElMessage } from 'element-plus';
 import { Menu, User, ChatDotRound, Bell } from '@element-plus/icons-vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useActiveMenu } from '../composables/useActiveMenu';
@@ -936,7 +946,7 @@ const handleEditMessage = async (messageId: string, newContent: string) => {
         message: axiosError.message
       });
       const errorMessage = axiosError.response?.data?.error || 'Failed to edit message';
-      alert(errorMessage);
+      ElMessage.error(errorMessage);
     }
   }
 };
@@ -1247,6 +1257,18 @@ const handleSelect = () => {
 </script>
 
 <style scoped>
+.advisor-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+.advisor-nav-item :deep(.el-menu-item) { padding: 0 12px; }
+
 .nav-container {
   position: sticky;
   top: 0;
@@ -1394,7 +1416,7 @@ const handleSelect = () => {
 }
 
 .logo-img {
-  height: 100px;
+  height: 40px;
   width: auto;
   object-fit: contain;
 }

@@ -21,4 +21,7 @@ export const env = {
   SMTP_PASS: process.env.SMTP_PASS ?? '',
   SMTP_FROM: process.env.SMTP_FROM ?? 'noreply@students-platform.com',
   SUPPORT_MAIL: process.env.SUPPORT_MAIL ?? '',
+  YOUTUBE_API_KEY: process.env.YOUTUBE_API_KEY ?? '',
+  YOUTUBE_SYSTEM_USER_ID: process.env.YOUTUBE_SYSTEM_USER_ID ?? '',
+  ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY ?? '',
 };

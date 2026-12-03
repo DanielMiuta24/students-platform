@@ -268,6 +268,7 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { ElMessage } from 'element-plus';
 import ProfilePosts from '../components/ProfilePosts.vue';
 import CreatePostForm from '../components/CreatePostForm.vue';
 import CategoryFilter from '../components/CategoryFilter.vue';
@@ -301,7 +302,7 @@ interface User {
   friends: Friend[];
 }
 
-const DEFAULT_AVATAR = 'https://via.placeholder.com/150';
+const DEFAULT_AVATAR = getAvatarUrl('', '');
 
 const route = useRoute();
 const router = useRouter();
@@ -546,7 +547,7 @@ onMounted(() => {
       fetchFollowStatus(true);
       fetchFollowStats();
     }
-  }, 1000);
+  }, 30000);
 
   onBeforeUnmount(() => {
     document.removeEventListener('visibilitychange', handleVisibilityChange);
@@ -645,7 +646,7 @@ const handleEditProfileSuccess = async () => {
 const handleFollowToggle = async () => {
   await toggleFollow();
   if (followError.value) {
-    alert(followError.value);
+    ElMessage.error(followError.value || 'Action failed');
   }
   postsRefreshKey.value++;
   await fetchFriends();
@@ -821,7 +822,7 @@ const confirmLeaveCommunity = async () => {
     showLeaveConfirmation.value = false;
     selectedCommunityToLeave.value = null;
   } catch (err: any) {
-    alert(err.message || 'Failed to leave community');
+    ElMessage.error(err.message || 'Failed to leave community');
   } finally {
     if (selectedCommunityToLeave.value) {
       communityActionLoading.value[selectedCommunityToLeave.value.id] = false;
@@ -873,19 +874,11 @@ const getOtherUserCommunityButtonClass = (community: SafeCommunity) => {
 };
 
 const handleCommunityActionOther = async (community: SafeCommunity) => {
-  console.log('[UserProfile] handleCommunityActionOther called:', {
-    name: community.name,
-    requiresApproval: community.requiresApproval,
-    joined: community.joined,
-    hasPendingRequest: community.hasPendingRequest
-  });
-
   try {
     communityActionLoading.value[community.id] = true;
 
     if (community.hasPendingRequest) {
       // Has a pending request - cancel it
-      console.log('[UserProfile] Cancelling join request...');
       await cancelJoinRequest(community.id);
 
       // Update local state to clear pending status
@@ -895,7 +888,6 @@ const handleCommunityActionOther = async (community: SafeCommunity) => {
       }
     } else if (community.joined) {
       // Already a member - leave the community
-      console.log('[UserProfile] Leaving community...');
       await leaveCommunity(community.id);
 
       // Update local state to reflect left status
@@ -911,7 +903,6 @@ const handleCommunityActionOther = async (community: SafeCommunity) => {
       // Not a member - check if community requires approval
       if (community.requiresApproval) {
         // Create a join request instead of joining directly
-        console.log('[UserProfile] Creating join request (requires approval)...');
         await createJoinRequest(community.id, { message: '' });
 
         // Update local state to show pending status
@@ -920,10 +911,8 @@ const handleCommunityActionOther = async (community: SafeCommunity) => {
           userCommunities.value[communityIndex].hasPendingRequest = true;
           userCommunities.value[communityIndex].joined = false;
         }
-        console.log('[UserProfile] Join request created, hasPendingRequest:', userCommunities.value[communityIndex]?.hasPendingRequest);
       } else {
         // Join directly (no approval needed)
-        console.log('[UserProfile] Joining directly (no approval required)...');
         const result = await joinCommunity(community.id);
 
         // Update local state to reflect joined status
@@ -939,7 +928,7 @@ const handleCommunityActionOther = async (community: SafeCommunity) => {
     }
   } catch (err: any) {
     const action = community.joined ? 'leave' : (community.requiresApproval ? 'request to join' : 'join');
-    alert(err.message || `Failed to ${action} community`);
+    ElMessage.error(err.message || `Failed to ${action} community`);
   } finally {
     communityActionLoading.value[community.id] = false;
   }

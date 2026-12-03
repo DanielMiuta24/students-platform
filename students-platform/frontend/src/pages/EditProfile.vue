@@ -16,7 +16,7 @@
           <!-- Photo Upload -->
           <div class="flex items-center gap-6">
             <img
-              :src="avatarPreview || sessionStore.user?.avatar || 'https://via.placeholder.com/150'"
+              :src="avatarPreview || sessionStore.user?.avatar || getAvatarUrl('', '')"
               alt="Profile picture"
               class="w-28 h-28 rounded-full object-cover border-4 border-blue-100"
             />
@@ -127,10 +127,12 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue';
+import { ElMessage } from 'element-plus';
 import { useRouter } from 'vue-router';
 import { useSessionStore } from '../store/session';
 import { useUserStore } from '../store/user';
 import { USER_VALIDATION } from '../types/user';
+import { getAvatarUrl } from '../utils/avatar';
 
 const router = useRouter();
 const sessionStore = useSessionStore();
@@ -224,13 +226,13 @@ const handlePhotoUpload = (event: Event) => {
 
   // Validate file size (5MB max)
   if (file.size > 5 * 1024 * 1024) {
-    alert('File size must be less than 5MB');
+    ElMessage.error('File size must be less than 5MB');
     return;
   }
 
   // Validate file type
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-    alert('Only JPG, PNG, and WEBP images are allowed');
+    ElMessage.error('Only JPG, PNG, and WEBP images are allowed');
     return;
   }
 

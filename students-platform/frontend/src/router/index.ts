@@ -35,6 +35,7 @@ const Jobs = () => import('../pages/Jobs.vue');
 const Housing = () => import('../pages/Housing.vue');
 const VisaGuides = () => import('../pages/VisaGuides.vue');
 const Skills = () => import('../pages/Skills.vue');
+const AIAdvisorPage = () => import('../pages/AIAdvisorPage.vue');
 
 const routes = [
   { path: '/', component: Home },
@@ -79,6 +80,7 @@ const routes = [
   { path: '/housing', component: Housing, name: 'Housing' },
   { path: '/visa', component: VisaGuides, name: 'VisaGuides' },
   { path: '/skills', component: Skills, name: 'Skills' },
+  { path: '/advisor', component: AIAdvisorPage, name: 'AIAdvisor', meta: { requiresAuth: true } },
   { path: '/support', component: ReportProblem, name: 'ReportProblem' },
   { path: '/verify-email/:token', component: VerifyEmail, name: 'VerifyEmail' },
   { path: '/verify-student-email/:token', component: VerifyStudentEmail, name: 'VerifyStudentEmail' },
