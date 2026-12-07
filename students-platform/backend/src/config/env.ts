@@ -24,4 +24,5 @@ export const env = {
   YOUTUBE_API_KEY: process.env.YOUTUBE_API_KEY ?? '',
   YOUTUBE_SYSTEM_USER_ID: process.env.YOUTUBE_SYSTEM_USER_ID ?? '',
   ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY ?? '',
+  SYNC_SECRET: process.env.SYNC_SECRET ?? '',
 };

@@ -190,21 +190,3 @@ export async function runYouTubeSync(): Promise<{ added: number; errors: number 
   return { added, errors };
 }
 
-// Run daily at startup + every 24 hours
-export function scheduleYouTubeSync() {
-  const apiKey = env.YOUTUBE_API_KEY;
-  if (!apiKey) {
-    console.warn('[YouTube Sync] YOUTUBE_API_KEY not set — auto-sync disabled');
-    return;
-  }
-
-  // Run once 10 seconds after server start (let DB connect first)
-  setTimeout(() => {
-    runYouTubeSync().catch(err => console.error('[YouTube Sync] Error:', err));
-  }, 10_000);
-
-  // Then every 24 hours
-  setInterval(() => {
-    runYouTubeSync().catch(err => console.error('[YouTube Sync] Error:', err));
-  }, 24 * 60 * 60 * 1000);
-}
