@@ -350,7 +350,7 @@ onMounted(fetchListings)
 
 .results-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -445,5 +445,17 @@ onMounted(fetchListings)
   display: flex;
   justify-content: center;
   margin-top: 32px;
+}
+
+@media (max-width: 640px) {
+  .page-header { padding: 36px 16px 32px; }
+  .page-title { font-size: 1.75rem; }
+  .page-subtitle { font-size: 0.95rem; }
+  .filter-section { padding: 14px 16px; }
+  .filter-select { width: 100%; }
+  .filter-input { min-width: 0; }
+  .search-btn { width: 100%; }
+  .results-section { padding: 20px 12px; }
+  .card-actions { flex-wrap: wrap; }
 }
 </style>
