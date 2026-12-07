@@ -175,9 +175,8 @@ async function loadMatches() {
     const { data } = await api.get('ai/match-agents');
     matches.value = data.matches;
   } catch (err: unknown) {
-    const axiosMsg = (err as any)?.response?.data?.message;
-    const msg = axiosMsg || (err instanceof Error ? err.message : '') || 'Failed to load matches';
-    if (msg.includes('complete your profile') || msg.includes('400')) {
+    const msg = err instanceof Error ? err.message : 'Failed to load matches';
+    if (msg.includes('complete your profile')) {
       profileIncomplete.value = true;
     } else {
       error.value = msg;
